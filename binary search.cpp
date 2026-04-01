@@ -1,0 +1,48 @@
+#include <iostream>
+using namespace std;
+
+int binarySearch(int arr[], int n, int key) {
+    int low = 0;
+    int high = n - 1;
+
+    while (low <= high) {
+        int mid = (low + high) / 2;
+
+        if (arr[mid] == key) {
+            return mid;   // element found
+        }
+        else if (arr[mid] < key) {
+            low = mid + 1;   // search in right side
+        }
+        else {
+            high = mid - 1;  // search in left side
+        }
+    }
+
+    return -1;   // element not found
+}
+
+int main() {
+    int arr[100], n, key;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter sorted elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Enter element to search: ";
+    cin >> key;
+
+    int result = binarySearch(arr, n, key);
+
+    if (result != -1) {
+        cout << "Element found at index: " << result;
+    } else {
+        cout << "Element not found";
+    }
+
+    return 0;
+}
